@@ -7,7 +7,7 @@ Python Flask NLP
 CrisisAI Sentinel is a real-time crisis detection system that monitors social media and news feeds to identify emerging disaster events using NLP and Machine Learning.
 
 The system processes live text from Twitter, Reddit, RSS news, and USGS earthquake feeds, applies a 6-step ML pipeline, and displays results on an interactive real-time dashboard.
-
+-------------------------------------------------------------------------------------------------------------------------
 🏗️ Architecture
 Data Sources → NLP Preprocessing → Deep Learning Models → ML Models → Crisis Score → Dashboard
 Layer	Technology	Purpose
@@ -20,6 +20,7 @@ Topic Detection	Zero-Shot Classification (BART-MNLI)	Disaster category labeling
 Anomaly Detection	Isolation Forest	Unusual event detection
 Crisis Scoring	Weighted Index	Composite threat assessment [0, 1]
 Dashboard	Flask + Socket.IO + Plotly	Real-time visualization
+-------------------------------------------------------------------------------------------------------------------------
 📁 Project Structure
 NLP/
 ├── run.py                    ← Entry point (python run.py)
@@ -60,6 +61,7 @@ NLP/
 │
 ├── scripts/                  ← Standalone utility scripts
 └── docs/                     ← Architecture documentation
+------------------------------------------------------------------------------------------------------------------------
 ⚙️ Setup & Installation
 1. Clone / extract the project
 cd NLPProject/NLP
@@ -74,6 +76,7 @@ python run.py
 5. Open dashboard
 http://127.0.0.1:5000/login
 Username: admin  |  Password: admin
+-----------------------------------------------------------------------------------------------------------------------
 🔌 API Reference
 Method	Endpoint	Description
 GET	/api/health	System health check
@@ -84,6 +87,7 @@ GET	/api/topics	Topic distribution
 GET	/api/geo	Geographic distress points
 POST	/api/simulate_crisis	Inject test crisis event
 GET	/api/cluster_profiles	Per-cluster analysis
+------------------------------------------------------------------------------------------------------------------------
 🧠 Algorithms Used
 1. NLP Preprocessing Pipeline
 Contraction expansion (can't → cannot)
@@ -113,7 +117,7 @@ Volume Anomaly: Z-score based spike detection
 Score = 0.25 × Sentiment  +  0.25 × Anomaly  +  0.20 × Cluster
       + 0.15 × Keywords   +  0.10 × Volume   +  0.05 × Engagement
 Severity levels: CRITICAL (≥0.90) → HIGH (≥0.75) → MODERATE (≥0.55) → LOW
-
+-------------------------------------------------------------------------------------------------------------------------
 🔮 Future Enhancements
  Twitter/X API v2 integration (real tweets)
  BERT fine-tuned on disaster tweets (CrisisNLP dataset)
@@ -121,6 +125,7 @@ Severity levels: CRITICAL (≥0.90) → HIGH (≥0.75) → MODERATE (≥0.55) �
  Push notification system (email/SMS alerts)
  Docker + Kubernetes deployment
  User authentication with roles (admin, analyst, viewer)
+ -----------------------------------------------------------------------------------------------------------------------
 👨‍💻 Team
 Final Year B.Tech Project — Computer Science & Engineering
 
